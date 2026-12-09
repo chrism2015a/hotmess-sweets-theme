@@ -32,7 +32,7 @@ get_header();
 
 					wp_link_pages(
 						array(
-							'before' => '<div class="page-links">' . esc__( 'Pages:', 'hotmess-sweets' ),
+							'before' => '<div class="page-links">' . __( 'Pages:', 'hotmess-sweets' ),
 							'after'  => '</div>',
 						)
 					);

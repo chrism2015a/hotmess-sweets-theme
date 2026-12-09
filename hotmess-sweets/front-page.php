@@ -14,13 +14,13 @@ get_header();
 				<h1><?php bloginfo( 'name' ); ?></h1>
 				<p class="hs-hero-sub">
 					<?php
-					$hero_text = get_theme_mod( 'hotmess_sweets_hero_text', esc__( 'Hand-crafted sweets baked with love, sunshine and a whole lot of sugar.', 'hotmess-sweets' ) );
+					$hero_text = get_theme_mod( 'hotmess_sweets_hero_text', __( 'Hand-crafted sweets baked with love, sunshine and a whole lot of sugar.', 'hotmess-sweets' ) );
 					echo esc_html( $hero_text );
 					?>
 				</p>
 				<div class="hs-hero-actions">
 					<?php
-					$hero_btn     = get_theme_mod( 'hotmess_sweets_hero_btn', esc__( 'Explore Our Sweets', 'hotmess-sweets' ) );
+					$hero_btn     = get_theme_mod( 'hotmess_sweets_hero_btn', __( 'Explore Our Sweets', 'hotmess-sweets' ) );
 					$hero_btn_url = get_theme_mod( 'hotmess_sweets_hero_btn_url', '' );
 					if ( $hero_btn && $hero_btn_url ) :
 						?>
@@ -28,7 +28,10 @@ get_header();
 					<?php elseif ( $hero_btn ) : ?>
 						<a class="hs-btn hs-btn-primary" href="#latest"><?php echo esc_html( $hero_btn ); ?></a>
 					<?php endif; ?>
-					<a class="hs-btn hs-btn-outline" href="<?php echo esc_url( get_permalink( get_option( 'page_for_posts' ) ) ?: '#latest' ); ?>"><?php esc_html_e( 'Read the Blog', 'hotmess-sweets' ); ?></a>
+					<?php
+					$hotmess_sweets_blog_url = get_option( 'page_for_posts' ) ? get_permalink( (int) get_option( 'page_for_posts' ) ) : '#latest';
+					?>
+					<a class="hs-btn hs-btn-outline" href="<?php echo esc_url( $hotmess_sweets_blog_url ); ?>"><?php esc_html_e( 'Read the Blog', 'hotmess-sweets' ); ?></a>
 				</div>
 			</div>
 		</section>
@@ -61,7 +64,7 @@ get_header();
 		</section>
 	<?php endif; ?>
 
-	<main id="main" class="hs-section hs-section-alt" <?php echo is_front_page() ? 'id="latest"' : ''; ?>>
+	<main class="hs-section hs-section-alt" <?php echo is_front_page() ? 'id="latest"' : ''; ?>>
 		<div class="hs-container">
 			<?php if ( is_front_page() ) : ?>
 				<div class="hs-section-title">

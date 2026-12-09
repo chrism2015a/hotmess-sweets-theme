@@ -2,7 +2,7 @@
 
 A sweet, playful custom WordPress theme for **Hotmess Sweets** — candy shops, sweet studios and dessert brands.
 
-![Theme Version](https://img.shields.io/badge/version-1.0.0-ff4d8d)
+![Theme Version](https://img.shields.io/badge/version-1.0.1-ff4d8d)
 
 ## Features
 

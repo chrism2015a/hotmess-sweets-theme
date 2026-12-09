@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly.
 }
 
-define( 'HOTMESS_SWEETS_VERSION', '1.0.0' );
+define( 'HOTMESS_SWEETS_VERSION', '1.0.1' );
 
 /**
  * Theme setup.
@@ -41,8 +41,8 @@ function hotmess_sweets_setup() {
 
 	register_nav_menus(
 		array(
-			'primary' => esc__( 'Primary Menu', 'hotmess-sweets' ),
-			'footer'  => esc__( 'Footer Menu', 'hotmess-sweets' ),
+			'primary' => __( 'Primary Menu', 'hotmess-sweets' ),
+			'footer'  => __( 'Footer Menu', 'hotmess-sweets' ),
 		)
 	);
 
@@ -76,9 +76,9 @@ add_action( 'wp_enqueue_scripts', 'hotmess_sweets_scripts' );
 function hotmess_sweets_widgets_init() {
 	register_sidebar(
 		array(
-			'name'          => esc__( 'Blog Sidebar', 'hotmess-sweets' ),
+			'name'          => __( 'Blog Sidebar', 'hotmess-sweets' ),
 			'id'            => 'sidebar-1',
-			'description'   => esc__( 'Widgets shown on blog and archive pages.', 'hotmess-sweets' ),
+			'description'   => __( 'Widgets shown on blog and archive pages.', 'hotmess-sweets' ),
 			'before_widget' => '<section id="%1$s" class="hs-widget %2$s">',
 			'after_widget'  => '</section>',
 			'before_title'  => '<h2 class="hs-widget-title">',
@@ -88,7 +88,7 @@ function hotmess_sweets_widgets_init() {
 
 	register_sidebar(
 		array(
-			'name'          => esc__( 'Footer Column 1', 'hotmess-sweets' ),
+			'name'          => __( 'Footer Column 1', 'hotmess-sweets' ),
 			'id'            => 'footer-1',
 			'before_widget' => '<div id="%1$s" class="hs-footer-widget %2$s">',
 			'after_widget'  => '</div>',
@@ -99,7 +99,7 @@ function hotmess_sweets_widgets_init() {
 
 	register_sidebar(
 		array(
-			'name'          => esc__( 'Footer Column 2', 'hotmess-sweets' ),
+			'name'          => __( 'Footer Column 2', 'hotmess-sweets' ),
 			'id'            => 'footer-2',
 			'before_widget' => '<div id="%1$s" class="hs-footer-widget %2$s">',
 			'after_widget'  => '</div>',
@@ -126,7 +126,7 @@ function hotmess_sweets_customize_register( $wp_customize ) {
 	$wp_customize->add_section(
 		'hotmess_sweets_hero',
 		array(
-			'title'    => esc__( 'Front Page Hero', 'hotmess-sweets' ),
+			'title'    => __( 'Front Page Hero', 'hotmess-sweets' ),
 			'priority' => 30,
 		)
 	);
@@ -134,14 +134,14 @@ function hotmess_sweets_customize_register( $wp_customize ) {
 	$wp_customize->add_setting(
 		'hotmess_sweets_hero_kicker',
 		array(
-			'default'           => esc__( 'Welcome to the sweet spot', 'hotmess-sweets' ),
+			'default'           => __( 'Welcome to the sweet spot', 'hotmess-sweets' ),
 			'sanitize_callback' => 'sanitize_text_field',
 		)
 	);
 	$wp_customize->add_control(
 		'hotmess_sweets_hero_kicker',
 		array(
-			'label'   => esc__( 'Kicker (small text above heading)', 'hotmess-sweets' ),
+			'label'   => __( 'Kicker (small text above heading)', 'hotmess-sweets' ),
 			'section' => 'hotmess_sweets_hero',
 			'type'    => 'text',
 		)
@@ -150,14 +150,14 @@ function hotmess_sweets_customize_register( $wp_customize ) {
 	$wp_customize->add_setting(
 		'hotmess_sweets_hero_text',
 		array(
-			'default'           => esc__( 'Hand-crafted sweets baked with love, sunshine and a whole lot of sugar.', 'hotmess-sweets' ),
+			'default'           => __( 'Hand-crafted sweets baked with love, sunshine and a whole lot of sugar.', 'hotmess-sweets' ),
 			'sanitize_callback' => 'sanitize_textarea_field',
 		)
 	);
 	$wp_customize->add_control(
 		'hotmess_sweets_hero_text',
 		array(
-			'label'   => esc__( 'Hero subtitle', 'hotmess-sweets' ),
+			'label'   => __( 'Hero subtitle', 'hotmess-sweets' ),
 			'section' => 'hotmess_sweets_hero',
 			'type'    => 'textarea',
 		)
@@ -166,14 +166,14 @@ function hotmess_sweets_customize_register( $wp_customize ) {
 	$wp_customize->add_setting(
 		'hotmess_sweets_hero_btn',
 		array(
-			'default'           => esc__( 'Explore Our Sweets', 'hotmess-sweets' ),
+			'default'           => __( 'Explore Our Sweets', 'hotmess-sweets' ),
 			'sanitize_callback' => 'sanitize_text_field',
 		)
 	);
 	$wp_customize->add_control(
 		'hotmess_sweets_hero_btn',
 		array(
-			'label'   => esc__( 'Hero button label', 'hotmess-sweets' ),
+			'label'   => __( 'Hero button label', 'hotmess-sweets' ),
 			'section' => 'hotmess_sweets_hero',
 			'type'    => 'text',
 		)
@@ -189,7 +189,7 @@ function hotmess_sweets_customize_register( $wp_customize ) {
 	$wp_customize->add_control(
 		'hotmess_sweets_hero_btn_url',
 		array(
-			'label'   => esc__( 'Hero button link', 'hotmess-sweets' ),
+			'label'   => __( 'Hero button link', 'hotmess-sweets' ),
 			'section' => 'hotmess_sweets_hero',
 			'type'    => 'url',
 		)

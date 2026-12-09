@@ -13,7 +13,7 @@ get_header();
 			<h1>
 				<?php
 				if ( is_home() && ! is_front_page() ) {
-					single_post_title();
+					bloginfo( 'name' );
 				} elseif ( is_search() ) {
 					printf( esc_html__( 'Search results for "%s"', 'hotmess-sweets' ), '<span>' . get_search_query() . '</span>' ); // phpcs:ignore WordPress.Security.EscapeOutput
 				} else {
